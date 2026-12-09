@@ -553,12 +553,6 @@ body {
     margin-top: 15px;
 }
 
-@media (min-width: 768px) {
-    .video-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-}
-
 .video-card {
     background-color: var(--bg-module);
     border: 1px solid rgba(93, 38, 138, 0.15);
@@ -600,12 +594,16 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 12px;
     border-bottom: 1px solid var(--border-subtle);
 }
 
 .video-frame.vertical video {
-    width: 100%;
-    max-height: 460px;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 75vh;
+    margin: 0 auto;
     display: block;
     object-fit: contain;
     background-color: #000;
