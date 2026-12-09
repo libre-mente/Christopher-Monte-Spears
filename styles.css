@@ -47,7 +47,7 @@ body {
 }
 
 .logo-image-container {
-    max-width: 750px; /* Perfect desktop layout limit */
+    max-width: 750px;
     margin: 0 auto 10px auto;
     padding: 0 10px;
 }
@@ -90,7 +90,6 @@ body {
     margin: 30px auto;
     padding: 0 15px;
     display: grid;
-    /* Sidebar is locked to a sharp 300px width on desktop so the right column has plenty of room */
     grid-template-columns: 300px 1fr;
     gap: 30px;
     width: 100%;
@@ -107,12 +106,11 @@ body {
     width: 100%;
 }
 
-/* Profile Image Container */
 .profile-image-container {
     position: relative;
     width: 100%;
     max-width: 240px; 
-    aspect-ratio: 1 / 1; /* Sets a perfect square shape */
+    aspect-ratio: 1 / 1;
     margin: 0 auto 25px auto;
     border: 1px solid rgba(212, 175, 55, 0.2);
     border-radius: 6px;
@@ -122,7 +120,7 @@ body {
 
 .profile-image {
     width: 100%;
-    height: 125%; /* Expanded proportion scale */
+    height: 125%;
     object-fit: cover;
     object-position: top center;
     display: block;
@@ -136,7 +134,7 @@ body {
 .inner-glow {
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
-    box-shadow: inset 0 0 35px rgba(93, 38, 138, 0.45); /* Elegant deep purple overlay */
+    box-shadow: inset 0 0 35px rgba(93, 38, 138, 0.45);
     pointer-events: none;
     z-index: 2;
 }
@@ -185,6 +183,13 @@ body {
     margin-bottom: 20px;
     letter-spacing: 2px;
     text-transform: uppercase;
+}
+
+.module-lead {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    margin-top: -10px;
+    margin-bottom: 18px;
 }
 
 /* --- Lessons Styling --- */
@@ -509,7 +514,6 @@ body {
     transition: transform 0.3s ease;
 }
 
-/* Brand Specific Hover States */
 .social-icon-btn.yt:hover {
     color: #ff0000;
     border-color: rgba(255, 0, 0, 0.4);
@@ -551,7 +555,7 @@ body {
 
 @media (min-width: 768px) {
     .video-grid {
-        grid-template-columns: 1fr 1fr; /* Responsive side-by-side grid */
+        grid-template-columns: 1fr 1fr;
     }
 }
 
@@ -560,6 +564,8 @@ body {
     border: 1px solid rgba(93, 38, 138, 0.15);
     border-radius: 8px;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
     transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -569,7 +575,7 @@ body {
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
 }
 
-/* Perfect widescreen 16:9 aspect ratios across mobile & wide screens */
+/* Widescreen 16:9 embeds (YouTube) */
 .video-wrapper {
     position: relative;
     width: 100%;
@@ -587,20 +593,50 @@ body {
     border: 0;
 }
 
+/* Direct HTML5 Archive.org video frame */
+.video-frame.vertical {
+    width: 100%;
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.video-frame.vertical video {
+    width: 100%;
+    max-height: 460px;
+    display: block;
+    object-fit: contain;
+    background-color: #000;
+}
+
 .video-details {
-    padding: 15px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.video-meta {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--accent-gold-dim);
+    font-weight: 600;
 }
 
 .video-details h3 {
     font-family: 'Cinzel', serif;
     color: #ffffff;
-    font-size: 1.1rem;
-    margin-bottom: 5px;
+    font-size: 1.05rem;
+    line-height: 1.35;
     letter-spacing: 1px;
 }
 
 .video-details p {
     color: var(--text-secondary);
     font-size: 0.85rem;
-    line-height: 1.5;
+    line-height: 1.55;
 }
