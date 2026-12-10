@@ -290,6 +290,11 @@ body {
     border-color: rgba(212, 175, 55, 0.3);
 }
 
+.track-item--audio {
+    flex-wrap: wrap;
+    align-items: center;
+}
+
 .track-info {
     flex: 1;
     min-width: 0;
@@ -307,8 +312,30 @@ body {
 }
 
 .track-meta {
+    display: block;
     font-size: 0.8rem;
     color: var(--text-secondary);
+}
+
+.track-archive-link {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 0.75rem;
+    color: var(--accent-gold);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+}
+
+.track-archive-link:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.track-audio {
+    width: 100%;
+    max-width: 360px;
+    height: 36px;
+    filter: invert(0.92) hue-rotate(15deg) saturate(1.1);
 }
 
 .play-btn {
@@ -330,6 +357,12 @@ body {
     background-color: var(--accent-gold);
     color: var(--bg-base);
     box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+}
+
+@media (max-width: 600px) {
+    .track-audio {
+        max-width: 100%;
+    }
 }
 
 /* --- Writing Module --- */
