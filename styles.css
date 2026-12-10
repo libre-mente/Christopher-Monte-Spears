@@ -374,6 +374,10 @@ body {
     position: relative;
 }
 
+.writing-preview + .writing-preview {
+    margin-top: 22px;
+}
+
 .feather-icon {
     position: absolute;
     right: 15px;
